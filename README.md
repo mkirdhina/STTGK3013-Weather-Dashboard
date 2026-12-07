@@ -16,7 +16,7 @@ assistant questions about that data.
 |---|---|
 | `source/` | Complete editable project (HTML, CSS, JS, local Ionic and Chart.js, Capacitor config, Android project). Build steps: [`source/README.md`](source/README.md) |
 | `screenshots/` | Screenshots taken from the APK on an Android emulator |
-| `documentation/` | Testing record and the AI conversation used to build the app |
+| `documentation/` | The full AI conversation used to build the app. Included in the course submission only, not in this repository. |
 | `apk/` | Holds the built APK locally. The APK is not committed because it contains API keys. |
 
 ## Feature summary
