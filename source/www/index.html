@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>SkyCast Weather</title>
+
+    <!-- Ionic loaded from LOCAL files (no CDN), same approach as the course starter -->
+    <script type="module" src="vendor/ionic/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="vendor/ionic/dist/ionic/ionic.js"></script>
+    <link rel="stylesheet" href="vendor/ionic/css/ionic.bundle.css">
+
+    <!-- Chart.js 4 (local copy) for the five-day forecast charts -->
+    <script src="vendor/chartjs/chart.umd.min.js"></script>
+
+    <!-- API keys (local file, not committed to Git; see config.example.js) -->
+    <script src="js/config.js"></script>
+
+    <!-- My own styles, loaded after Ionic -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <ion-app>
+        <ion-tabs id="tabs">
+
+            <!-- ============================================================
+                 TAB 1: NOW (search + current weather)
+                 ============================================================ -->
+            <ion-tab tab="now">
+                <div class="ion-page">
+                    <ion-header class="ion-no-border">
+                        <ion-toolbar class="app-toolbar">
+                            <ion-title>
+                                <span class="brand">SkyCast</span>
+                                <span class="toolbar-sub" id="now-subtitle">Search a town or city</span>
+                            </ion-title>
+                        </ion-toolbar>
+                        <ion-progress-bar class="load-bar" type="indeterminate" hidden></ion-progress-bar>
+                    </ion-header>
+
+                    <ion-content id="now-content">
+                        <ion-refresher slot="fixed" id="refresher">
+                            <ion-refresher-content pulling-text="Pull to refresh"
+                                refreshing-spinner="crescent"></ion-refresher-content>
+                        </ion-refresher>
+
+                        <!-- Search form -->
+                        <form id="search-form" class="search-panel" novalidate>
+                            <label class="search-label" for="place-input">Town or city</label>
+                            <div class="search-row">
+                                <ion-input id="place-input" class="search-input" fill="outline"
+                                    placeholder="e.g. Penang" clear-input="true"
+                                    autocapitalize="words" enterkeyhint="search" maxlength="80"
+                                    aria-label="Town or city name">
+                                    <ion-icon slot="start" name="location-outline" aria-hidden="true"></ion-icon>
+                                </ion-input>
+                                <ion-button id="search-btn" type="submit" class="search-btn" size="default">
+                                    <ion-icon slot="start" name="search" aria-hidden="true"></ion-icon>
+                                    <span class="btn-text">Search</span>
+                                    <ion-spinner name="crescent" class="btn-spinner" hidden></ion-spinner>
+                                </ion-button>
+                            </div>
+                            <p class="search-hint">Tip: add a country code if a name is shared, e.g. <em>Perth, AU</em>.</p>
+                            <div class="chip-row" id="recent-row" hidden>
+                                <span class="chip-row-label">Recent</span>
+                                <div class="chip-scroll" id="recent-chips"></div>
+                            </div>
+                        </form>
+
+                        <!-- Inline status message (errors stay visible, app stays usable) -->
+                        <div id="search-message" class="status-card" role="status" aria-live="polite" hidden></div>
+
+                        <!-- Empty state before the first search -->
+                        <section id="now-empty" class="empty-state">
+                            <div class="empty-illustration" aria-hidden="true">
+                                <ion-icon name="partly-sunny"></ion-icon>
+                            </div>
+                            <h2>Check the weather anywhere</h2>
+                            <p>Search for a town or city to see live conditions, a five-day forecast and ask the AI
+                                assistant about it.</p>
+                            <div class="chip-row center" id="suggest-chips">
+                                <ion-chip data-place="Kuala Lumpur" outline="true">Kuala Lumpur</ion-chip>
+                                <ion-chip data-place="Sabak Bernam" outline="true">Sabak Bernam</ion-chip>
+                                <ion-chip data-place="Tokyo" outline="true">Tokyo</ion-chip>
+                                <ion-chip data-place="London" outline="true">London</ion-chip>
+                            </div>
+                        </section>
+
+                        <!-- Skeleton shown during the first load -->
+                        <section id="now-skeleton" hidden aria-hidden="true">
+                            <div class="hero skeleton-hero">
+                                <ion-skeleton-text animated style="width: 55%; height: 22px;"></ion-skeleton-text>
+                                <ion-skeleton-text animated style="width: 35%; height: 14px;"></ion-skeleton-text>
+                                <ion-skeleton-text animated style="width: 40%; height: 64px; margin-top: 18px;"></ion-skeleton-text>
+                            </div>
+                            <div class="tile-grid">
+                                <ion-skeleton-text animated class="tile-skel"></ion-skeleton-text>
+                                <ion-skeleton-text animated class="tile-skel"></ion-skeleton-text>
+                                <ion-skeleton-text animated class="tile-skel"></ion-skeleton-text>
+                                <ion-skeleton-text animated class="tile-skel"></ion-skeleton-text>
+                            </div>
+                        </section>
+
+                        <!-- Current weather (filled by current-view.js) -->
+                        <section id="now-view" hidden>
+                            <div class="hero" id="hero">
+                                <div class="hero-top">
+                                    <div>
+                                        <h1 class="hero-place" id="cw-place">-</h1>
+                                        <p class="hero-meta" id="cw-localtime">-</p>
+                                    </div>
+                                    <ion-icon class="hero-icon" id="cw-icon" name="partly-sunny" aria-hidden="true"></ion-icon>
+                                </div>
+                                <div class="hero-temp">
+                                    <span id="cw-temp">-</span><span class="hero-unit">°C</span>
+                                </div>
+                                <p class="hero-condition" id="cw-condition">-</p>
+                                <p class="hero-range" id="cw-range">-</p>
+                            </div>
+
+                            <h2 class="section-title">Current conditions</h2>
+                            <div class="tile-grid" id="cw-tiles"></div>
+
+                            <ion-card class="sun-card">
+                                <ion-card-header>
+                                    <ion-card-subtitle>Local time at this location</ion-card-subtitle>
+                                    <ion-card-title>Sunrise and sunset</ion-card-title>
+                                </ion-card-header>
+                                <ion-card-content>
+                                    <div class="sun-row">
+                                        <div class="sun-item">
+                                            <ion-icon name="sunny-outline" aria-hidden="true"></ion-icon>
+                                            <span class="sun-label">Sunrise</span>
+                                            <strong id="cw-sunrise">-</strong>
+                                        </div>
+                                        <div class="sun-item">
+                                            <ion-icon name="moon-outline" aria-hidden="true"></ion-icon>
+                                            <span class="sun-label">Sunset</span>
+                                            <strong id="cw-sunset">-</strong>
+                                        </div>
+                                    </div>
+                                    <div class="daylight-track" aria-hidden="true">
+                                        <div class="daylight-fill" id="cw-daylight-fill"></div>
+                                    </div>
+                                    <p class="daylight-text" id="cw-daylight">-</p>
+                                </ion-card-content>
+                            </ion-card>
+
+                            <div class="section-head">
+                                <h2 class="section-title">Next 24 hours</h2>
+                                <ion-button fill="clear" size="small" id="see-forecast-btn">
+                                    Full forecast
+                                    <ion-icon slot="end" name="chevron-forward" aria-hidden="true"></ion-icon>
+                                </ion-button>
+                            </div>
+                            <div class="hour-strip" id="cw-hours"></div>
+
+                            <p class="source-note" id="cw-source">-</p>
+                        </section>
+                    </ion-content>
+                </div>
+            </ion-tab>
+
+            <!-- ============================================================
+                 TAB 2: FORECAST (Chart.js + every 3-hour record)
+                 ============================================================ -->
+            <ion-tab tab="forecast">
+                <div class="ion-page">
+                    <ion-header class="ion-no-border">
+                        <ion-toolbar class="app-toolbar">
+                            <ion-title>
+                                <span class="brand">5-day forecast</span>
+                                <span class="toolbar-sub location-sub">No location yet</span>
+                            </ion-title>
+                        </ion-toolbar>
+                        <ion-progress-bar class="load-bar" type="indeterminate" hidden></ion-progress-bar>
+                    </ion-header>
+
+                    <ion-content id="forecast-content">
+                        <section class="empty-state need-search">
+                            <div class="empty-illustration" aria-hidden="true"><ion-icon name="stats-chart"></ion-icon></div>
+                            <h2>No forecast yet</h2>
+                            <p>Search for a town or city first. Its five-day forecast will appear here.</p>
+                            <ion-button class="go-search-btn" shape="round">
+                                <ion-icon slot="start" name="search" aria-hidden="true"></ion-icon>Search a location
+                            </ion-button>
+                        </section>
+
+                        <section id="forecast-view" hidden>
+                            <!-- Daily overview -->
+                            <h2 class="section-title first">Daily overview</h2>
+                            <div class="day-strip" id="fc-days"></div>
+
+                            <!-- Chart card -->
+                            <ion-card class="chart-card">
+                                <ion-card-header>
+                                    <ion-card-subtitle id="fc-range">-</ion-card-subtitle>
+                                    <ion-card-title id="fc-chart-title">Temperature (°C)</ion-card-title>
+                                </ion-card-header>
+                                <ion-card-content>
+                                    <ion-segment id="fc-metric" value="temp" scrollable="true" aria-label="Forecast measurement">
+                                        <ion-segment-button value="temp"><ion-label>Temp</ion-label></ion-segment-button>
+                                        <ion-segment-button value="rain"><ion-label>Rain</ion-label></ion-segment-button>
+                                        <ion-segment-button value="humidity"><ion-label>Humidity</ion-label></ion-segment-button>
+                                        <ion-segment-button value="wind"><ion-label>Wind</ion-label></ion-segment-button>
+                                    </ion-segment>
+                                    <div class="chart-tools">
+                                        <ion-segment id="fc-zoom" value="detail" class="zoom-seg" aria-label="Chart view">
+                                            <ion-segment-button value="detail"><ion-label>Detailed</ion-label></ion-segment-button>
+                                            <ion-segment-button value="all"><ion-label>All 5 days</ion-label></ion-segment-button>
+                                        </ion-segment>
+                                    </div>
+                                    <p class="chart-help">
+                                        <ion-icon name="swap-horizontal" aria-hidden="true"></ion-icon>
+                                        <span id="fc-help">Swipe the chart sideways to see every three-hour period.</span>
+                                    </p>
+                                    <div class="chart-scroll" id="fc-chart-scroll">
+                                        <div class="chart-box" id="fc-chart-box">
+                                            <canvas id="fc-chart" role="img" aria-label="Five-day forecast chart"></canvas>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend" id="fc-legend"></div>
+                                </ion-card-content>
+                            </ion-card>
+
+                            <!-- Every 3-hour record, grouped by day -->
+                            <h2 class="section-title">Every 3 hours</h2>
+                            <ion-accordion-group id="fc-accordion" expand="inset"></ion-accordion-group>
+
+                            <p class="source-note" id="fc-source">-</p>
+                        </section>
+                    </ion-content>
+                </div>
+            </ion-tab>
+
+            <!-- ============================================================
+                 TAB 3: AI ASSISTANT (Gemini)
+                 ============================================================ -->
+            <ion-tab tab="ask">
+                <div class="ion-page">
+                    <ion-header class="ion-no-border">
+                        <ion-toolbar class="app-toolbar">
+                            <ion-title>
+                                <span class="brand">Weather assistant</span>
+                                <span class="toolbar-sub location-sub">No location yet</span>
+                            </ion-title>
+                        </ion-toolbar>
+                        <ion-progress-bar class="load-bar ai-bar" type="indeterminate" hidden></ion-progress-bar>
+                    </ion-header>
+
+                    <ion-content id="ask-content">
+                        <!-- Which data the assistant will use -->
+                        <div class="context-banner" id="ai-context">
+                            <ion-icon name="information-circle" aria-hidden="true"></ion-icon>
+                            <div>
+                                <strong id="ai-context-title">No weather data yet</strong>
+                                <span id="ai-context-text">Search for a location first. The assistant only answers from
+                                    the weather data loaded in the app.</span>
+                            </div>
+                        </div>
+
+                        <ion-button class="go-search-btn ai-go" expand="block" fill="outline" id="ai-go-search">
+                            <ion-icon slot="start" name="search" aria-hidden="true"></ion-icon>Search a location first
+                        </ion-button>
+
+                        <form id="ai-form" class="ai-form" novalidate>
+                            <ion-textarea id="ai-question" fill="outline" label="Your question"
+                                label-placement="floating" auto-grow="true" rows="2" maxlength="300" counter="true"
+                                placeholder="e.g. When will it be warmest tomorrow?"></ion-textarea>
+                            <div class="ai-actions">
+                                <ion-button id="ai-clear" fill="clear" color="medium" type="button">Clear</ion-button>
+                                <ion-button id="ai-ask" type="submit" shape="round">
+                                    <ion-icon slot="start" name="sparkles" aria-hidden="true"></ion-icon>
+                                    <span class="btn-text">Ask</span>
+                                    <ion-spinner name="dots" class="btn-spinner" hidden></ion-spinner>
+                                </ion-button>
+                            </div>
+                        </form>
+
+                        <div class="chip-row" aria-label="Suggested questions">
+                            <span class="chip-row-label">Try asking</span>
+                            <div class="chip-wrap" id="ai-suggestions">
+                                <ion-chip data-q="What time is sunrise and sunset in this location?">Sunrise and sunset?</ion-chip>
+                                <ion-chip data-q="What is the weather like right now?">Weather right now?</ion-chip>
+                                <ion-chip data-q="When will the temperature be highest tomorrow?">Warmest time tomorrow?</ion-chip>
+                                <ion-chip data-q="Which periods in the next five days may be rainy?">Rainy periods this week?</ion-chip>
+                            </div>
+                        </div>
+
+                        <h2 class="section-title">Answers</h2>
+                        <div id="ai-thread" aria-live="polite">
+                            <p class="thread-empty" id="ai-thread-empty">Your questions and the assistant's answers will
+                                appear here.</p>
+                        </div>
+                    </ion-content>
+                </div>
+            </ion-tab>
+
+            <!-- Bottom tab bar -->
+            <ion-tab-bar slot="bottom" class="app-tabbar" id="tabbar">
+                <ion-tab-button tab="now">
+                    <ion-icon name="partly-sunny-outline" aria-hidden="true"></ion-icon>
+                    <ion-label>Now</ion-label>
+                </ion-tab-button>
+                <ion-tab-button tab="forecast">
+                    <ion-icon name="stats-chart-outline" aria-hidden="true"></ion-icon>
+                    <ion-label>Forecast</ion-label>
+                </ion-tab-button>
+                <ion-tab-button tab="ask">
+                    <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+                    <ion-label>Ask AI</ion-label>
+                </ion-tab-button>
+            </ion-tab-bar>
+        </ion-tabs>
+
+        <ion-toast id="toast" position="bottom" position-anchor="tabbar" duration="2600"></ion-toast>
+    </ion-app>
+
+    <!-- Application logic (ES modules) -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

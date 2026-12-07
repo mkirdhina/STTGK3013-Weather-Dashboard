@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SkyCast Weather</string>
+    <string name="title_activity_main">SkyCast Weather</string>
+    <string name="package_name">edu.uum.sttgk3013.weatherdashboard</string>
+    <string name="custom_url_scheme">edu.uum.sttgk3013.weatherdashboard</string>
+</resources>

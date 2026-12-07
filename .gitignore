@@ -1,0 +1,35 @@
+# Dependencies (restore with: npm install)
+node_modules/
+
+# Real API keys - never commit (template: source/www/js/config.example.js)
+source/www/js/config.js
+source/android/app/src/main/assets/public/js/config.js
+
+# Android build output and machine-specific files
+source/android/.gradle/
+source/android/build/
+source/android/app/build/
+source/android/local.properties
+source/android/.idea/
+source/android/capacitor-cordova-android-plugins/build/
+*.iml
+*.keystore
+*.jks
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Local tool settings
+.claude/
+
+# Files copied in by "npx cap sync" (regenerated from source/www on every sync)
+source/android/app/src/main/assets/public/
+source/android/app/src/main/assets/capacitor.config.json
+source/android/app/src/main/assets/capacitor.plugins.json
+
+# The APK contains the API keys, so it is submitted through the course
+# submission channel and NOT pushed to this public repository.
+apk/*.apk

@@ -1,0 +1,20 @@
+{
+    "name": "sttgk3013-weather-dashboard",
+    "version": "1.0.0",
+    "private": true,
+    "description": "STTGK3013 Assignment 2: Ionic weather dashboard with OpenWeatherMap, Chart.js and a Gemini AI assistant",
+    "scripts": {
+        "preview": "http-server www -p 8080 -c-1",
+        "sync": "npx cap sync android"
+    },
+    "dependencies": {
+        "@capacitor/android": "^8.0.0",
+        "@capacitor/core": "^8.0.0",
+        "@ionic/core": "^9.0.10",
+        "chart.js": "^4.5.0"
+    },
+    "devDependencies": {
+        "@capacitor/cli": "^8.0.0",
+        "http-server": "^14.1.1"
+    }
+}
