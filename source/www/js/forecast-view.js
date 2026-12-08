@@ -5,8 +5,9 @@
  */
 import {
     formatHour, formatTime, formatDay, formatWeekday, localDateKey, utcOffsetLabel,
-    msToKmh, capitalise, escapeHtml, conditionIcon, isDayIcon
+    msToKmh, capitalise, escapeHtml, isDayIcon
 } from './format.js';
+import { weatherIcon } from './weather-icons.js';
 
 const $ = (id) => document.getElementById(id);
 const POINT_WIDTH = 56;   // horizontal pixels per 3-hour record, keeps labels readable on phones
@@ -313,7 +314,7 @@ function renderDays(days, tz, todayKey) {
             <button class="day-card" type="button" data-key="${d.key}" aria-label="Show ${name} in the chart">
                 <span class="day-name">${escapeHtml(name)}</span>
                 <span class="day-date">${escapeHtml(date)}</span>
-                <ion-icon name="${conditionIcon(rep.weather[0].id, true)}" aria-hidden="true"></ion-icon>
+                ${weatherIcon(rep.weather[0].id, true, 'wx-day')}
                 <span class="day-temps"><strong>${max}°</strong> ${min}°</span>
                 <span class="day-pop${pop >= 50 ? ' high' : ''}"><ion-icon name="water" aria-hidden="true"></ion-icon>${pop}%</span>
                 <span class="day-count">${d.records.length} × 3 h</span>
@@ -332,7 +333,7 @@ function renderAccordion(days, tz, todayKey) {
                 <div class="rec-row">
                     <span class="rec-time">${formatTime(r.dt, tz)}</span>
                     <span class="rec-cond">
-                        <ion-icon name="${conditionIcon(r.weather[0].id, isDayIcon(r.weather[0].icon))}" aria-hidden="true"></ion-icon>
+                        ${weatherIcon(r.weather[0].id, isDayIcon(r.weather[0].icon), 'wx-rec')}
                         ${escapeHtml(capitalise(r.weather[0].description))}
                     </span>
                     <span class="rec-temp">${Math.round(r.main.temp)}°C</span>

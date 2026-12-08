@@ -8,6 +8,7 @@ import { renderCurrent } from './current-view.js';
 import { renderForecast, onForecastShown, initForecastControls } from './forecast-view.js';
 import { setWeatherContext, hasWeatherContext, askWeatherQuestion, answerToHtml } from './ai-assistant.js';
 import { escapeHtml } from './format.js';
+import { BRAND_MARK } from './weather-icons.js';
 
 const $ = (id) => document.getElementById(id);
 const RECENT_KEY = 'skycast.recent';
@@ -255,6 +256,8 @@ function goToSearch() {
 }
 
 function init() {
+    // SkyCast logo next to the app name in every tab header and in the empty state
+    document.querySelectorAll('.brand-mark, .brand-illustration').forEach((el) => { el.innerHTML = BRAND_MARK; });
     renderRecent();
     initForecastControls();
 

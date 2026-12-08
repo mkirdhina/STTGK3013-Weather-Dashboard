@@ -35,8 +35,13 @@
                     <ion-header class="ion-no-border">
                         <ion-toolbar class="app-toolbar">
                             <ion-title>
-                                <span class="brand">SkyCast</span>
-                                <span class="toolbar-sub" id="now-subtitle">Search a town or city</span>
+                                <div class="title-row">
+                                    <span class="brand-mark" aria-hidden="true"></span>
+                                    <div class="title-text">
+                                        <span class="brand">SkyCast</span>
+                                        <span class="toolbar-sub" id="now-subtitle">Search a town or city</span>
+                                    </div>
+                                </div>
                             </ion-title>
                         </ion-toolbar>
                         <ion-progress-bar class="load-bar" type="indeterminate" hidden></ion-progress-bar>
@@ -76,9 +81,7 @@
 
                         <!-- Empty state before the first search -->
                         <section id="now-empty" class="empty-state">
-                            <div class="empty-illustration" aria-hidden="true">
-                                <ion-icon name="partly-sunny"></ion-icon>
-                            </div>
+                            <div class="empty-illustration brand-illustration" aria-hidden="true"></div>
                             <h2>Check the weather anywhere</h2>
                             <p>Search for a town or city to see live conditions, a five-day forecast and ask the AI
                                 assistant about it.</p>
@@ -113,7 +116,7 @@
                                         <h1 class="hero-place" id="cw-place">-</h1>
                                         <p class="hero-meta" id="cw-localtime">-</p>
                                     </div>
-                                    <ion-icon class="hero-icon" id="cw-icon" name="partly-sunny" aria-hidden="true"></ion-icon>
+                                    <span class="hero-icon" id="cw-icon"></span>
                                 </div>
                                 <div class="hero-temp">
                                     <span id="cw-temp">-</span><span class="hero-unit">°C</span>
@@ -173,8 +176,13 @@
                     <ion-header class="ion-no-border">
                         <ion-toolbar class="app-toolbar">
                             <ion-title>
-                                <span class="brand">5-day forecast</span>
-                                <span class="toolbar-sub location-sub">No location yet</span>
+                                <div class="title-row">
+                                    <span class="brand-mark" aria-hidden="true"></span>
+                                    <div class="title-text">
+                                        <span class="brand">SkyCast <span class="brand-section">· Forecast</span></span>
+                                        <span class="toolbar-sub location-sub">No location yet</span>
+                                    </div>
+                                </div>
                             </ion-title>
                         </ion-toolbar>
                         <ion-progress-bar class="load-bar" type="indeterminate" hidden></ion-progress-bar>
@@ -245,8 +253,13 @@
                     <ion-header class="ion-no-border">
                         <ion-toolbar class="app-toolbar">
                             <ion-title>
-                                <span class="brand">Weather assistant</span>
-                                <span class="toolbar-sub location-sub">No location yet</span>
+                                <div class="title-row">
+                                    <span class="brand-mark" aria-hidden="true"></span>
+                                    <div class="title-text">
+                                        <span class="brand">SkyCast <span class="brand-section">· Ask AI</span></span>
+                                        <span class="toolbar-sub location-sub">No location yet</span>
+                                    </div>
+                                </div>
                             </ion-title>
                         </ion-toolbar>
                         <ion-progress-bar class="load-bar ai-bar" type="indeterminate" hidden></ion-progress-bar>

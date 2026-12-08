@@ -4,8 +4,9 @@
  */
 import {
     formatTime, formatHour, formatLongDay, formatDuration, utcOffsetLabel, msToKmh,
-    compass, capitalise, escapeHtml, conditionIcon, conditionTheme, isDayIcon
+    compass, capitalise, escapeHtml, conditionTheme, isDayIcon
 } from './format.js';
+import { weatherIcon } from './weather-icons.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -68,7 +69,7 @@ export function renderCurrent(data) {
     $('cw-temp').textContent = Math.round(c.main.temp);
     $('cw-condition').textContent = capitalise(w.description);
     $('cw-range').textContent = `Feels like ${Math.round(c.main.feels_like)}°C · Min ${Math.round(c.main.temp_min)}° / Max ${Math.round(c.main.temp_max)}°`;
-    $('cw-icon').setAttribute('name', conditionIcon(w.id, day));
+    $('cw-icon').innerHTML = weatherIcon(w.id, day, 'wx-hero');
 
     const hero = $('hero');
     hero.className = `hero ${conditionTheme(w.id, day)}`;
@@ -146,7 +147,7 @@ export function renderCurrent(data) {
         return `
             <div class="hour-card">
                 <span class="hour-time">${formatHour(r.dt, ftz)}</span>
-                <ion-icon name="${conditionIcon(r.weather[0].id, isDayIcon(r.weather[0].icon))}" aria-hidden="true"></ion-icon>
+                ${weatherIcon(r.weather[0].id, isDayIcon(r.weather[0].icon), 'wx-hour')}
                 <span class="hour-temp">${Math.round(r.main.temp)}°</span>
                 <span class="hour-pop${pop >= 50 ? ' high' : ''}" title="Chance of precipitation">
                     <ion-icon name="water" aria-hidden="true"></ion-icon>${pop}%
