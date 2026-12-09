@@ -173,6 +173,20 @@ function resetThread(label) {
     $('ai-thread').innerHTML = `
         <p class="thread-empty" id="ai-thread-empty">Ask anything about the weather in ${escapeHtml(label)}.
         Answers use only the data loaded in the app.</p>`;
+    $('ai-chip-row').classList.remove('compact');
+}
+
+const SUGGESTED_QUESTIONS = new Set(
+    [...document.querySelectorAll('#ai-suggestions ion-chip')].map((c) => c.dataset.q));
+
+// Bring the start of a question/answer pair into view above the composer.
+async function scrollThreadTo(pair) {
+    const content = $('ask-content');
+    const scroller = await content.getScrollElement();
+    requestAnimationFrame(() => {
+        const top = pair.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+        content.scrollToPoint(0, Math.max(0, top - 12), 300);
+    });
 }
 
 async function askQuestion() {
@@ -195,7 +209,11 @@ async function askQuestion() {
     setButtonBusy(askBtn, true);
     setLoading(true, '.ai-bar');
 
-    // Group the question and its answer together (newest at the top).
+    // A typed question (not one of the suggestions) folds the suggestions into
+    // one row that scrolls sideways, so the answers get more room.
+    if (!SUGGESTED_QUESTIONS.has(question)) $('ai-chip-row').classList.add('compact');
+
+    // Group the question and its answer together, newest at the bottom like a chat.
     const pair = document.createElement('div');
     pair.className = 'qa-pair';
     pair.innerHTML = `
@@ -207,8 +225,8 @@ async function askQuestion() {
         </div>`;
     const empty = $('ai-thread-empty');
     if (empty) empty.remove();
-    $('ai-thread').prepend(pair);
-    pair.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('ai-thread').append(pair);
+    scrollThreadTo(pair);
     const answerEl = pair.querySelector('.answer');
     textarea.value = '';
 
@@ -225,6 +243,7 @@ async function askQuestion() {
                 <ion-icon name="location" aria-hidden="true"></ion-icon>${escapeHtml(result.location)}
                 · data loaded ${escapeHtml(result.dataTime)} local · ${escapeHtml(result.modelUsed)}
             </div>`;
+        scrollThreadTo(pair);
     } catch (err) {
         console.error(err);
         answerEl.classList.remove('loading');

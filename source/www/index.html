@@ -280,21 +280,16 @@
                             <ion-icon slot="start" name="search" aria-hidden="true"></ion-icon>Search a location first
                         </ion-button>
 
-                        <form id="ai-form" class="ai-form" novalidate>
-                            <ion-textarea id="ai-question" fill="outline" label="Your question"
-                                label-placement="floating" auto-grow="true" rows="2" maxlength="300" counter="true"
-                                placeholder="e.g. When will it be warmest tomorrow?"></ion-textarea>
-                            <div class="ai-actions">
-                                <ion-button id="ai-clear" fill="clear" color="medium" type="button">Clear</ion-button>
-                                <ion-button id="ai-ask" type="submit" shape="round">
-                                    <ion-icon slot="start" name="sparkles" aria-hidden="true"></ion-icon>
-                                    <span class="btn-text">Ask</span>
-                                    <ion-spinner name="dots" class="btn-spinner" hidden></ion-spinner>
-                                </ion-button>
-                            </div>
-                        </form>
+                        <h2 class="section-title">Answers</h2>
+                        <div id="ai-thread" aria-live="polite">
+                            <p class="thread-empty" id="ai-thread-empty">Your questions and the assistant's answers will
+                                appear here.</p>
+                        </div>
+                    </ion-content>
 
-                        <div class="chip-row" aria-label="Suggested questions">
+                    <!-- Question composer pinned above the tab bar, close to the thumb -->
+                    <ion-footer class="ai-composer ion-no-border">
+                        <div class="chip-row ai-chip-row" id="ai-chip-row" aria-label="Suggested questions">
                             <span class="chip-row-label">Try asking</span>
                             <div class="chip-wrap" id="ai-suggestions">
                                 <ion-chip data-q="What time is sunrise and sunset in this location?">Sunrise and sunset?</ion-chip>
@@ -304,12 +299,20 @@
                             </div>
                         </div>
 
-                        <h2 class="section-title">Answers</h2>
-                        <div id="ai-thread" aria-live="polite">
-                            <p class="thread-empty" id="ai-thread-empty">Your questions and the assistant's answers will
-                                appear here.</p>
-                        </div>
-                    </ion-content>
+                        <form id="ai-form" class="ai-form" novalidate>
+                            <ion-textarea id="ai-question" fill="outline" aria-label="Your question"
+                                auto-grow="true" rows="1" maxlength="300"
+                                placeholder="Ask about this weather…"></ion-textarea>
+                            <ion-button id="ai-clear" fill="clear" color="medium" type="button" aria-label="Clear question">
+                                <ion-icon slot="icon-only" name="close-circle" aria-hidden="true"></ion-icon>
+                            </ion-button>
+                            <ion-button id="ai-ask" type="submit" shape="round">
+                                <ion-icon slot="start" name="sparkles" aria-hidden="true"></ion-icon>
+                                <span class="btn-text">Ask</span>
+                                <ion-spinner name="dots" class="btn-spinner" hidden></ion-spinner>
+                            </ion-button>
+                        </form>
+                    </ion-footer>
                 </div>
             </ion-tab>
 

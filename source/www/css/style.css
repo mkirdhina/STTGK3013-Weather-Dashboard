@@ -1424,3 +1424,88 @@ ion-tab[tab="now"] .hour-pop.high { color: #0f766e; }
 html, body { overscroll-behavior: none; }
 ion-content::part(scroll) { overscroll-behavior-y: none; }
 .chip-scroll, .hour-strip, .day-strip, .chart-scroll { overscroll-behavior-x: none; }
+
+/* ==========================================================================
+   16. Ask AI layout: answers on top, composer pinned at the bottom
+   ========================================================================== */
+.ai-composer {
+    background: #ffffff;
+    border-top: 1px solid #fbcfe8;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 22px rgba(219, 39, 119, 0.12);
+    padding: 10px 12px 10px;
+}
+
+/* Suggestions above the question box */
+.ai-chip-row { margin: 0 0 6px; }
+.ai-chip-row .chip-wrap { margin: 0 -4px; }
+.ai-chip-row ion-chip { min-height: 32px; margin: 3px 4px; font-size: 0.85rem; }
+
+/* After a typed question: one line that scrolls sideways */
+.ai-chip-row.compact .chip-row-label { display: none; }
+.ai-chip-row.compact .chip-wrap {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: none;
+    -webkit-overflow-scrolling: touch;
+}
+.ai-chip-row.compact .chip-wrap::-webkit-scrollbar { display: none; }
+
+/* Question box + buttons on one row, easy to reach */
+ion-tab[tab="ask"] .ai-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+ion-tab[tab="ask"] .ai-form ion-textarea {
+    flex: 1;
+    min-height: 48px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --border-radius: 24px;
+    --background: #fff7fb;
+}
+#ai-clear { margin: 0 0 4px; --padding-start: 6px; --padding-end: 6px; height: 40px; }
+#ai-ask {
+    margin: 0;
+    min-height: 48px;
+    height: 48px;
+    min-width: 92px;
+    --padding-start: 16px;
+    --padding-end: 18px;
+    text-transform: none;
+    font-weight: 700;
+}
+
+/* "Answering about …" card stands out from the pink background */
+ion-tab[tab="ask"] .context-banner,
+ion-tab[tab="ask"] .context-banner.ready {
+    background: #ffffff;
+    border: 1px solid #fbcfe8;
+    border-left: 6px solid #db2777;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(157, 23, 77, 0.16);
+    color: #4a1d33;
+}
+ion-tab[tab="ask"] .context-banner strong { color: #9d174d; font-size: 1rem; }
+ion-tab[tab="ask"] .context-banner ion-icon {
+    color: #ffffff;
+    background: linear-gradient(135deg, #ec4899, #db2777);
+    border-radius: 50%;
+    padding: 6px;
+    font-size: 20px;
+    align-self: flex-start;
+}
+/* Before any search: same card, amber accent */
+ion-tab[tab="ask"] .context-banner:not(.ready) { border-left-color: #f59e0b; border-color: #fde68a; border-left-width: 6px; }
+ion-tab[tab="ask"] .context-banner:not(.ready) strong { color: #92400e; }
+ion-tab[tab="ask"] .context-banner:not(.ready) ion-icon { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+
+ion-tab[tab="ask"] #ai-thread { padding-bottom: 8px; }
