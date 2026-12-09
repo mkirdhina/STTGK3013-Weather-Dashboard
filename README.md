@@ -30,7 +30,7 @@ assistant questions about that data.
 | Forecast chart (Chart.js) of every 3-hour record | `www/js/forecast-view.js`: temperature, rain, humidity, wind; detailed scrolling view and all-5-days view; daily overview; full 3-hour list |
 | AI assistant (Gemini via `fetch()`) | `www/js/ai-assistant.js`: question + latest location + raw weather JSON + units + time zone; answers only from data; asks user to search first when no data |
 | Weather icons | `www/js/weather-icons.js`: coloured SVG icons chosen from the OpenWeatherMap condition code and day/night (sun, moon, few/scattered/broken/overcast clouds, drizzle, rain, thunderstorm, snow, sleet, mist) |
-| Mobile navigation | Bottom tabs: Now / Forecast / Ask AI, each with its own accent colour (blue, violet, pink) |
+| Mobile navigation | Bottom tabs: Now / Forecast / Ask AI, each with its own accent colour (teal, violet, pink) |
 | Android APK | Capacitor 8, built with Gradle (`assembleDebug`) |
 
 ## API keys

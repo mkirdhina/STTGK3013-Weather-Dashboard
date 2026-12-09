@@ -1090,7 +1090,7 @@ ion-accordion ion-label p {
 /* ==========================================================================
    12. Colour update: livelier palette, per-tab accents, coloured icons
    One accent per tab keeps the app cohesive:
-     Now = sky blue · Forecast = violet · Ask AI = pink
+     Now = teal (section 14) · Forecast = violet · Ask AI = pink
    ========================================================================== */
 :root {
     --ion-color-primary: #2563eb;
@@ -1338,3 +1338,89 @@ ion-tab[tab="ask"] .answer-meta { border-top-color: #fbcfe8; }
 ion-tab[tab="ask"] .typing span { background: #f472b6; }
 ion-tab[tab="ask"] .load-bar { --progress-background: #db2777; --background: #fbcfe8; }
 ion-tab[tab="ask"] .ai-go { --color: #be185d; --border-color: #f472b6; }
+
+
+/* ==========================================================================
+   14. Now tab: teal theme (replaces the earlier blue)
+   Teal-700 (#0f766e) is the accent: 5.5:1 contrast with white text.
+   Rain drops in the weather icons stay blue on purpose (water).
+   ========================================================================== */
+ion-tab[tab="now"] {
+    --ion-color-primary: #0f766e;
+    --ion-color-primary-rgb: 15, 118, 110;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #0d685f;
+    --ion-color-primary-tint: #27847c;
+}
+
+#now-content { --background: linear-gradient(180deg, #e3faf5 0%, #effcf8 45%, #fbfaf3 100%); }
+.app-tabbar ion-tab-button[tab="now"] { --color-selected: #0f766e; }
+
+/* Brand on the Now tab */
+ion-tab[tab="now"] .brand { background-image: linear-gradient(90deg, #0f766e, #0d9488 55%, #65a30d); }
+ion-tab[tab="now"] .brand-mark,
+.brand-illustration { background: linear-gradient(145deg, #ccfbf1, #fef3c7); }
+ion-tab[tab="now"] .brand-mark { box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.15); }
+
+/* Search panel */
+ion-tab[tab="now"] .search-btn {
+    --background: linear-gradient(135deg, #0d9488, #0f766e 55%, #115e59);
+    --background-activated: #115e59;
+    --box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+}
+ion-tab[tab="now"] ion-chip { --background: #ddf5ef; --color: #134e4a; }
+#suggest-chips ion-chip { --background: #ffffff; }
+#suggest-chips ion-chip:nth-child(1) { --color: #b45309; border-color: #fcd34d; }
+
+/* Hero: teal family, tinted by the weather */
+.hero { box-shadow: 0 12px 28px rgba(15, 94, 89, 0.25); }
+.hero.theme-clear {
+    background:
+        radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.6), transparent 45%),
+        linear-gradient(150deg, #0f766e, #115e59 65%, #134e4a);
+}
+.hero.theme-cloud {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(204, 251, 241, 0.3), transparent 45%),
+        linear-gradient(150deg, #4b6b68, #36504e 75%);
+}
+.hero.theme-rain {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(94, 234, 212, 0.35), transparent 45%),
+        linear-gradient(150deg, #0f766e, #134e4a 65%, #1f2f2e);
+}
+.hero.theme-snow {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(240, 253, 250, 0.5), transparent 45%),
+        linear-gradient(150deg, #0f766e, #2f5d5a);
+}
+.hero.theme-mist {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(226, 232, 240, 0.35), transparent 45%),
+        linear-gradient(150deg, #64748b, #4b5563 70%, #374151);
+}
+.hero.theme-night {
+    background:
+        radial-gradient(circle at 88% 10%, rgba(253, 230, 138, 0.28), transparent 40%),
+        linear-gradient(150deg, #115e59, #134e4a 55%, #0b2523);
+}
+
+/* Condition tiles: no blue accents */
+.tile:nth-child(3) { --tile-c: #d97706; }
+.tile:nth-child(4) { --tile-c: #7c3aed; }
+.tile:nth-child(5) { --tile-c: #64748b; }
+.tile:nth-child(7) { --tile-c: #0e7490; }
+
+/* Sun card and next 24 hours */
+.sun-item:last-child { background: linear-gradient(145deg, #f5f3ff, #ede9fe); }
+.daylight-track { background: #ede9fe; }
+.hour-card { border-bottom-color: #99f6e4; }
+ion-tab[tab="now"] .hour-pop.high { color: #0f766e; }
+
+/* ==========================================================================
+   15. No overscroll "stretch" at the ends of scrolling areas (Android 12+)
+   ========================================================================== */
+html, body { overscroll-behavior: none; }
+ion-content::part(scroll) { overscroll-behavior-y: none; }
+.chip-scroll, .hour-strip, .day-strip, .chart-scroll { overscroll-behavior-x: none; }
